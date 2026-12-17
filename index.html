@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybrid Grind: Beginner 32-Day Gym Workout Plan &amp; Monthly Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              bg: '#0f172a',
+              card: '#1e293b',
+              purple: '#7c3aed',
+              indigo: '#6366f1',
+              blue: '#3b82f6'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes spinOnce {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-once {
+      animation: spinOnce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardFlash {
+      0% { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+      100% { border-color: #334155; box-shadow: none; }
+    }
+    .card-flash {
+      animation: cardFlash 0.65s ease-out;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 pb-20">
+
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1e293b] border border-[#7c3aed]/70 text-slate-100 text-sm font-medium shadow-2xl flex items-center gap-2 transition-all">
+    <span class="w-2 h-2 rounded-full bg-[#6366f1]"></span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="relative bg-[#0f172a] border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7c3aed] via-[#6366f1] to-[#3b82f6] flex items-center justify-center shadow-lg shadow-[#7c3aed]/25 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white truncate">Hybrid Grind</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-0.5 truncate">Beginner 32-Day • 8 Cycles × 4 Days</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Reset & Shuffle Button -->
+          <button type="button" onclick="openResetStep1()" title="Reset all progress and shuffle exercises"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#1e293b] hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/50 text-slate-200 hover:text-rose-300 text-xs font-bold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span class="hidden sm:inline">Reset &amp; Shuffle</span>
+            <span class="sm:hidden">Reset</span>
+          </button>
+
+          <!-- Overall Progress Pill -->
+          <div class="flex items-center gap-2 bg-[#1e293b] border border-slate-700/80 rounded-xl px-2.5 py-1.5 shrink-0">
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Done</div>
+              <div id="overall-pct-text" class="text-sm font-extrabold text-[#6366f1] leading-tight">0%</div>
+            </div>
+            <div class="w-8 h-8 relative">
+              <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+                <path class="text-slate-700" stroke-width="4" stroke="currentColor" fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path id="overall-ring" class="text-[#3b82f6] transition-all duration-500" stroke-width="4"
+                  stroke-dasharray="0, 100" stroke-linecap="round" stroke="currentColor" fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Clean Top-Level Navigation Tabs ONLY: Workout & Monthly Calendar -->
+      <nav class="mt-3 grid grid-cols-2 gap-1.5 bg-[#1e293b]/70 p-1 rounded-xl border border-slate-800">
+        <button id="tab-workout" type="button" onclick="switchTab('workout')"
+          class="py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white shadow-md shadow-[#7c3aed]/25">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12M4 9v6M20 9v6M7 7v10M17 7v10" />
+          </svg>
+          Workout
+        </button>
+        <button id="tab-calendar" type="button" onclick="switchTab('calendar')"
+          class="py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Monthly Calendar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+
+    <!-- ==================== WORKOUT VIEW ==================== -->
+    <section id="view-workout" class="space-y-4">
+
+      <!-- Cycle & Day Selector Card -->
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="cycle-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#7c3aed]/20 text-violet-300 border border-[#7c3aed]/40">
+              Cycle 1 of 8
+            </span>
+            <span id="day-of-32-label" class="text-xs font-semibold text-slate-400">Day 1 of 32</span>
+          </div>
+          <span id="day-status-pill" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#3b82f6]/15 text-blue-300 border border-[#3b82f6]/40">
+            Completed
+          </span>
+        </div>
+
+        <!-- Cycle Quick Switcher (Cycles 1–8) -->
+        <div id="cycle-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1.5 mb-2"></div>
+
+        <!-- 4 Days in Current Cycle (2 Lower Body Workouts Evenly Spaced) -->
+        <div id="day-pills" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <!-- Day Title & Focus Banner -->
+      <div class="flex items-start justify-between gap-3 px-0.5">
+        <div>
+          <h2 id="active-day-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Day 1: Upper Push</h2>
+          <p id="active-day-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Cycle 1 • Beginner-friendly • 6 basic exercises</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="checked-count-badge" class="px-2.5 py-1 rounded-xl bg-[#1e293b] border border-slate-700/80 text-xs font-bold text-slate-200">
+            0 / 6 Done
+          </div>
+        </div>
+      </div>
+
+      <!-- Gym Exercises Header -->
+      <div class="flex items-center justify-between pt-0.5">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Daily Exercises</h3>
+        </div>
+        <button type="button" onclick="openAddExerciseModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1e293b] hover:bg-slate-700/80 border border-slate-700 text-slate-100 text-xs font-bold transition-all">
+          <svg class="w-3.5 h-3.5 text-[#6366f1]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          Add Exercise
+        </button>
+      </div>
+
+      <!-- 6 Exercise Cards Container -->
+      <div id="exercise-list" class="space-y-2.5"></div>
+
+      <!-- Complete Day X & Advance Button -->
+      <div class="pt-3">
+        <button id="btn-complete-day" type="button" onclick="completeCurrentDay()"
+          class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] hover:opacity-95 active:scale-[0.99] text-white font-extrabold text-base shadow-xl shadow-[#7c3aed]/25 flex items-center justify-center gap-2 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span id="complete-day-btn-text">Complete Day 1 &amp; Advance</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MONTHLY CALENDAR VIEW ==================== -->
+    <section id="view-calendar" class="hidden space-y-4">
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 id="cal-month-title" class="text-xl font-extrabold text-white tracking-tight">December 2026</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Completion-only monthly log • No future scheduling</p>
+          </div>
+          <button type="button" onclick="jumpToCurrentMonth()"
+            class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+            Today
+          </button>
+        </div>
+
+        <!-- Weekday Headers (Sun - Sat) -->
+        <div class="grid grid-cols-7 gap-1.5 text-center mb-2">
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Sun</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Mon</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Tue</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Wed</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Thu</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Fri</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Sat</div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <!-- Legend -->
+        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-gradient-to-br from-[#7c3aed]/50 to-[#3b82f6]/50 border border-[#6366f1] inline-block"></span>
+            <span>Workout Completed</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-[#0f172a] border-2 border-[#3b82f6] inline-block"></span>
+            <span>Today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats Card -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">Program Days Completed</div>
+          <div id="cal-days-done" class="text-2xl font-extrabold text-white mt-1">0 / 32</div>
+        </div>
+        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">Logged Calendar Dates</div>
+          <div id="cal-dates-done" class="text-2xl font-extrabold text-[#3b82f6] mt-1">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADD / EDIT / REORDER MODAL (NO trash/delete button) ==================== -->
+  <div id="exercise-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold text-white">Edit Exercise</h3>
+        <button type="button" onclick="closeExerciseModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Exercise Name</label>
+          <input id="modal-name" type="text" placeholder="e.g., Dumbbell Bench Press"
+            class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Muscle Group (for Refresh cycling)</label>
+          <select id="modal-group"
+            class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]">
+            <option value="Chest">Chest</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Back">Back</option>
+            <option value="Quads">Quads</option>
+            <option value="Posterior Chain">Posterior Chain</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Arms">Arms</option>
+            <option value="Core">Core</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Sets</label>
+            <input id="modal-sets" type="number" min="1" max="10"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Reps</label>
+            <input id="modal-reps" type="text" placeholder="10-12"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Rest (sec)</label>
+            <input id="modal-rest" type="number" min="30" max="180" step="5"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+        </div>
+
+        <div id="modal-reorder-row" class="hidden pt-1 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-300">Reorder Exercise</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="moveEditingExercise(-1)"
+              class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+              ↑ Move Up
+            </button>
+            <button type="button" onclick="moveEditingExercise(1)"
+              class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+              ↓ Move Down
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-2">
+        <button type="button" onclick="closeExerciseModal()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="saveExerciseModal()"
+          class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-[#7c3aed]/20 transition-all">
+          Save Exercise
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET & SHUFFLE: TWO-STEP DOUBLE CONFIRMATION ==================== -->
+  <!-- Step 1 -->
+  <div id="reset-modal-1" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-[#6366f1]/50 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/20 border border-[#7c3aed]/40 flex items-center justify-center shrink-0 text-violet-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6366f1]">Step 1 of 2</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Reset Progress &amp; Shuffle Exercises?</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            All completed days and monthly calendar completions will be cleared, and fresh beginner-friendly exercises will be shuffled across all 32 days.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeResetModals()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="openResetStep2()"
+          class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#3b82f6] hover:opacity-95 text-white text-sm font-extrabold transition-all">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 (Final Confirmation) -->
+  <div id="reset-modal-2" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-rose-500/50 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Step 2 of 2 • Final Confirmation</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Are you completely sure?</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            This action cannot be undone. Your active day will reset to Cycle 1, Day 1 with a newly shuffled 32-day plan (2 lower body days per cycle).
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeResetModals()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmResetAndShuffle()"
+          class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow-lg shadow-rose-600/25 transition-all">
+          Yes, Reset &amp; Shuffle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STORAGE KEY
+    // =========================================================================
+    const STORAGE_KEY = 'hybrid_grind_v16_no_sticky';
+
+    // =========================================================================
+    // 2. BEGINNER-FRIENDLY MUSCLE GROUP POOLS (9 Muscle Groups)
+    // =========================================================================
+    function makeFormUrl(name) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' proper form beginner tutorial')}`;
+    }
+
+    const MUSCLE_GROUP_POOLS = {
+      Chest: [
+        { name: 'Dumbbell Bench Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
+        { name: 'Machine Chest Press', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
+        { name: 'Incline Push-Ups', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
+        { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
+        { name: 'Pec Deck Machine Fly', sets: 3, reps: '12-15', rest: 60, group: 'Chest' },
+        { name: 'Dumbbell Floor Press', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
+        { name: 'Cable Chest Press', sets: 3, reps: '12', rest: 60, group: 'Chest' },
+        { name: 'Knee Push-Ups', sets: 3, reps: '12-15', rest: 45, group: 'Chest' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Shoulders: [
+        { name: 'Seated Dumbbell Shoulder Press', sets: 3, reps: '10-12', rest: 75, group: 'Shoulders' },
+        { name: 'Machine Shoulder Press', sets: 3, reps: '10-12', rest: 60, group: 'Shoulders' },
+        { name: 'Dumbbell Lateral Raises', sets: 3, reps: '12-15', rest: 45, group: 'Shoulders' },
+        { name: 'Cable Face Pulls', sets: 3, reps: '12-15', rest: 60, group: 'Shoulders' },
+        { name: 'Dumbbell Front Raises', sets: 3, reps: '12', rest: 45, group: 'Shoulders' },
+        { name: 'Band Pull-Aparts', sets: 3, reps: '15', rest: 45, group: 'Shoulders' },
+        { name: 'Seated Arnold Press', sets: 3, reps: '10-12', rest: 75, group: 'Shoulders' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Back: [
+        { name: 'Lat Pulldown', sets: 3, reps: '10-12', rest: 75, group: 'Back' },
+        { name: 'Seated Cable Row', sets: 3, reps: '10-12', rest: 75, group: 'Back' },
+        { name: 'Single-Arm Dumbbell Row', sets: 3, reps: '10/side', rest: 60, group: 'Back' },
+        { name: 'Chest-Supported Row Machine', sets: 3, reps: '10-12', rest: 60, group: 'Back' },
+        { name: 'Assisted Pull-Up Machine', sets: 3, reps: '8-10', rest: 75, group: 'Back' },
+        { name: 'Straight-Arm Cable Pulldown', sets: 3, reps: '12-15', rest: 60, group: 'Back' },
+        { name: 'Neutral-Grip Lat Pulldown', sets: 3, reps: '10-12', rest: 75, group: 'Back' },
+        { name: 'TRX Inverted Rows', sets: 3, reps: '10-12', rest: 60, group: 'Back' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Quads: [
+        { name: 'Goblet Squats', sets: 3, reps: '10-12', rest: 90, group: 'Quads' },
+        { name: 'Leg Press', sets: 3, reps: '10-12', rest: 90, group: 'Quads' },
+        { name: 'Bodyweight Box Squats', sets: 3, reps: '12', rest: 60, group: 'Quads' },
+        { name: 'Reverse Dumbbell Lunges', sets: 3, reps: '10/leg', rest: 75, group: 'Quads' },
+        { name: 'Leg Extensions', sets: 3, reps: '12-15', rest: 60, group: 'Quads' },
+        { name: 'Step-Ups (Low Box)', sets: 3, reps: '10/leg', rest: 60, group: 'Quads' },
+        { name: 'Supported Split Squats', sets: 3, reps: '10/leg', rest: 75, group: 'Quads' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      'Posterior Chain': [
+        { name: 'Dumbbell Romanian Deadlifts', sets: 3, reps: '10-12', rest: 75, group: 'Posterior Chain' },
+        { name: 'Seated Leg Curls', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' },
+        { name: 'Glute Bridges', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' },
+        { name: 'Lying Hamstring Curls', sets: 3, reps: '12', rest: 60, group: 'Posterior Chain' },
+        { name: 'Dumbbell Hip Thrusts', sets: 3, reps: '10-12', rest: 75, group: 'Posterior Chain' },
+        { name: '45° Back Extensions', sets: 3, reps: '12', rest: 60, group: 'Posterior Chain' },
+        { name: 'Cable Pull-Throughs', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Biceps: [
+        { name: 'Dumbbell Bicep Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Dumbbell Hammer Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Cable Bicep Curls', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
+        { name: 'EZ-Bar Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Preacher Curl Machine', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
+        { name: 'Alternating Seated DB Curls', sets: 3, reps: '10/arm', rest: 60, group: 'Biceps' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Triceps: [
+        { name: 'Cable Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Triceps' },
+        { name: 'Rope Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Triceps' },
+        { name: 'Overhead DB Tricep Extension', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' },
+        { name: 'Bench Dips (Knees Bent)', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' },
+        { name: 'Dumbbell Tricep Kickbacks', sets: 3, reps: '12', rest: 45, group: 'Triceps' },
+        { name: 'Machine Tricep Dips', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Arms: [
+        { name: 'Dumbbell Hammer Curls', sets: 3, reps: '10-12', rest: 60, group: 'Arms' },
+        { name: 'Cable Tricep Pushdowns', sets: 3, reps: '12', rest: 45, group: 'Arms' },
+        { name: 'Dumbbell Bicep Curls', sets: 3, reps: '10-12', rest: 60, group: 'Arms' },
+        { name: 'Rope Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Arms' },
+        { name: 'Cable Bicep Curls', sets: 3, reps: '12', rest: 45, group: 'Arms' },
+        { name: 'Overhead DB Tricep Extension', sets: 3, reps: '10-12', rest: 60, group: 'Arms' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+
+      Core: [
+        { name: 'Plank', sets: 3, reps: '30-45s', rest: 45, group: 'Core' },
+        { name: 'Dead Bugs', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
+        { name: 'Bird Dogs', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
+        { name: 'Glute Bridge March', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
+        { name: 'Seated Knee Tucks', sets: 3, reps: '12', rest: 45, group: 'Core' },
+        { name: 'Standing Cable Pallof Press', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
+        { name: 'Farmer Carry (Dumbbells)', sets: 3, reps: '30s', rest: 60, group: 'Core' },
+        { name: 'Side Plank (Knees or Full)', sets: 3, reps: '25s/side', rest: 45, group: 'Core' }
+      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) }))
+    };
+
+    function pickFromPool(group, usedNames, randomMode = false, offset = 0) {
+      const pool = MUSCLE_GROUP_POOLS[group] || MUSCLE_GROUP_POOLS.Core;
+      const list = randomMode ? [...pool].sort(() => Math.random() - 0.5) : pool;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[randomMode ? i : (offset + i) % list.length];
+        if (!usedNames.has(item.name.toLowerCase())) {
+          usedNames.add(item.name.toLowerCase());
+          return { ...item };
+        }
+      }
+      return { ...list[0] };
+    }
+
+    // =========================================================================
+    // 3. 32-DAY BEGINNER PROGRAM (8 Cycles × 4 Days, 2 LOWER BODY DAYS/CYCLE)
+    // =========================================================================
+    function generateProgram(randomShuffle = false) {
+      const days = [];
+      let dayNum = 1;
+
+      for (let cycle = 0; cycle < 8; cycle++) {
+        // Day 1: Upper Push
+        {
+          const used = new Set();
+          days.push({
+            day: dayNum++,
+            cycle: cycle + 1,
+            slot: 1,
+            title: 'Upper Push',
+            shortLabel: 'Push',
+            exercises: [
+              pickFromPool('Chest', used, randomShuffle, cycle),
+              pickFromPool('Shoulders', used, randomShuffle, cycle),
+              pickFromPool('Chest', used, randomShuffle, cycle + 2),
+              pickFromPool('Shoulders', used, randomShuffle, cycle + 3),
+              pickFromPool('Triceps', used, randomShuffle, cycle),
+              pickFromPool('Core', used, randomShuffle, cycle)
+            ]
+          });
+        }
+
+        // Day 2: Lower (Quads & Glutes)
+        {
+          const used = new Set();
+          days.push({
+            day: dayNum++,
+            cycle: cycle + 1,
+            slot: 2,
+            title: 'Lower (Quads & Glutes)',
+            shortLabel: 'Lower 1',
+            exercises: [
+              pickFromPool('Quads', used, randomShuffle, cycle),
+              pickFromPool('Quads', used, randomShuffle, cycle + 2),
+              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 1),
+              pickFromPool('Quads', used, randomShuffle, cycle + 4),
+              pickFromPool('Arms', used, randomShuffle, cycle),
+              pickFromPool('Core', used, randomShuffle, cycle + 1)
+            ]
+          });
+        }
+
+        // Day 3: Upper Pull
+        {
+          const used = new Set();
+          days.push({
+            day: dayNum++,
+            cycle: cycle + 1,
+            slot: 3,
+            title: 'Upper Pull',
+            shortLabel: 'Pull',
+            exercises: [
+              pickFromPool('Back', used, randomShuffle, cycle),
+              pickFromPool('Back', used, randomShuffle, cycle + 2),
+              pickFromPool('Shoulders', used, randomShuffle, cycle + 3),
+              pickFromPool('Biceps', used, randomShuffle, cycle),
+              pickFromPool('Biceps', used, randomShuffle, cycle + 2),
+              pickFromPool('Core', used, randomShuffle, cycle + 2)
+            ]
+          });
+        }
+
+        // Day 4: Lower (Posterior Chain)
+        {
+          const used = new Set();
+          days.push({
+            day: dayNum++,
+            cycle: cycle + 1,
+            slot: 4,
+            title: 'Lower (Posterior Chain)',
+            shortLabel: 'Lower 2',
+            exercises: [
+              pickFromPool('Posterior Chain', used, randomShuffle, cycle),
+              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 2),
+              pickFromPool('Quads', used, randomShuffle, cycle + 1),
+              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 4),
+              pickFromPool('Arms', used, randomShuffle, cycle + 2),
+              pickFromPool('Core', used, randomShuffle, cycle + 3)
+            ]
+          });
+        }
+      }
+
+      return days;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      activeTab: 'workout',
+      selectedDay: 1,
+      completedDays: [],
+      completedDates: [],
+      checkedExercises: {},
+      program: generateProgram(false)
+    };
+
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let editingIndex = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            program: Array.isArray(parsed.program) && parsed.program.length === 32
+              ? parsed.program
+              : generateProgram(false)
+          };
+        } else {
+          state.selectedDay = findNextIncompleteDay();
+          saveState();
+        }
+      } catch (e) {
+        console.warn('Could not load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function findNextIncompleteDay() {
+      for (let d = 1; d <= 32; d++) {
+        if (!state.completedDays.includes(d)) return d;
+      }
+      return 1;
+    }
+
+    function getActiveDayObj() {
+      return state.program[state.selectedDay - 1] || state.program[0];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const workoutView = document.getElementById('view-workout');
+      const calView = document.getElementById('view-calendar');
+      const tabWorkout = document.getElementById('tab-workout');
+      const tabCal = document.getElementById('tab-calendar');
+
+      const activeClass = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white shadow-md shadow-[#7c3aed]/25';
+      const inactiveClass = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200';
+
+      if (tab === 'workout') {
+        workoutView.classList.remove('hidden');
+        calView.classList.add('hidden');
+        tabWorkout.className = activeClass;
+        tabCal.className = inactiveClass;
+      } else {
+        workoutView.classList.add('hidden');
+        calView.classList.remove('hidden');
+        tabCal.className = activeClass;
+        tabWorkout.className = inactiveClass;
+        renderCalendar();
+      }
+      saveState();
+    }
+
+    function renderOverallProgress() {
+      const done = state.completedDays.length;
+      const pct = Math.round((done / 32) * 100);
+      document.getElementById('overall-pct-text').textContent = `${pct}%`;
+      document.getElementById('overall-ring').setAttribute('stroke-dasharray', `${pct}, 100`);
+    }
+
+    function selectCycle(cycleNum) {
+      state.selectedDay = (cycleNum - 1) * 4 + 1;
+      saveState();
+      renderWorkout();
+    }
+
+    function selectDay(dayNum) {
+      state.selectedDay = dayNum;
+      saveState();
+      renderWorkout();
+    }
+
+    function renderWorkout() {
+      renderOverallProgress();
+      const dayObj = getActiveDayObj();
+      const activeCycle = dayObj.cycle;
+
+      document.getElementById('cycle-badge').textContent = `Cycle ${activeCycle} of 8`;
+      document.getElementById('day-of-32-label').textContent = `Day ${dayObj.day} of 32`;
+
+      const statusPill = document.getElementById('day-status-pill');
+      if (state.completedDays.includes(dayObj.day)) {
+        statusPill.classList.remove('hidden');
+      } else {
+        statusPill.classList.add('hidden');
+      }
+
+      // Cycle pills (1..8)
+      const cyclePills = document.getElementById('cycle-pills');
+      cyclePills.innerHTML = '';
+      for (let c = 1; c <= 8; c++) {
+        const isCurrent = c === activeCycle;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectCycle(c);
+        btn.className = isCurrent
+          ? 'px-3 py-1 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#3b82f6] text-white text-xs font-extrabold whitespace-nowrap shadow-sm transition-all'
+          : 'px-3 py-1 rounded-lg bg-[#0f172a] text-slate-400 border border-slate-700 hover:text-white text-xs font-semibold whitespace-nowrap transition-all';
+        btn.textContent = `Cycle ${c}`;
+        cyclePills.appendChild(btn);
+      }
+
+      // 4 Days in current cycle
+      const dayPills = document.getElementById('day-pills');
+      dayPills.innerHTML = '';
+      const startDay = (activeCycle - 1) * 4 + 1;
+      for (let i = 0; i < 4; i++) {
+        const dNum = startDay + i;
+        const dData = state.program[dNum - 1];
+        const isSelected = dNum === dayObj.day;
+        const isDone = state.completedDays.includes(dNum);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectDay(dNum);
+        btn.className = isSelected
+          ? 'py-2 px-1 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white text-center shadow-md shadow-[#7c3aed]/25 transition-all'
+          : isDone
+            ? 'py-2 px-1 rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/50 text-blue-300 text-center transition-all'
+            : 'py-2 px-1 rounded-xl bg-[#0f172a] border border-slate-700 text-slate-300 hover:border-[#6366f1]/60 text-center transition-all';
+        btn.innerHTML = `
+          <div class="text-[10px] font-bold opacity-80 leading-none">D${dNum}</div>
+          <div class="text-xs font-extrabold mt-1 truncate">${dData.shortLabel}</div>
+        `;
+        dayPills.appendChild(btn);
+      }
+
+      document.getElementById('active-day-title').textContent = `Day ${dayObj.day}: ${dayObj.title}`;
+      document.getElementById('active-day-subtitle').textContent = `Cycle ${dayObj.cycle} • Beginner-friendly • ${dayObj.exercises.length} basic exercises`;
+
+      // Exercises
+      const checkedArr = state.checkedExercises[dayObj.day] || [];
+      const doneCount = dayObj.exercises.filter((_, idx) => checkedArr[idx]).length;
+      document.getElementById('checked-count-badge').textContent = `${doneCount} / ${dayObj.exercises.length} Done`;
+
+      const listEl = document.getElementById('exercise-list');
+      listEl.innerHTML = '';
+
+      dayObj.exercises.forEach((ex, idx) => {
+        const isChecked = !!checkedArr[idx];
+        const formLink = ex.formUrl || makeFormUrl(ex.name);
+        const card = document.createElement('div');
+        card.id = `ex-card-${idx}`;
+        card.className = `rounded-2xl border p-3.5 transition-all flex items-center justify-between gap-2.5 ${
+          isChecked
+            ? 'bg-[#7c3aed]/15 border-[#7c3aed]/50'
+            : 'bg-[#1e293b] border-slate-700/80'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <button type="button" onclick="toggleExerciseCheck(${idx})" aria-label="Mark exercise complete"
+              class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${
+                isChecked
+                  ? 'bg-gradient-to-br from-[#7c3aed] to-[#3b82f6] border-[#6366f1] text-white'
+                  : 'border-slate-500 hover:border-[#6366f1] bg-[#0f172a]'
+              }">
+              ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </button>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm sm:text-base font-bold ${isChecked ? 'text-slate-400 line-through' : 'text-white'} leading-snug">
+                  ${escapeHtml(ex.name)}
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-blue-300 text-[10px] font-bold uppercase tracking-wider">
+                  ${escapeHtml(ex.group || 'Core')}
+                </span>
+              </div>
+              <div class="flex items-center gap-2.5 mt-1.5 text-xs font-semibold text-slate-300">
+                <span class="text-violet-300">${ex.sets} sets × ${escapeHtml(String(ex.reps))}</span>
+                <span class="text-slate-500">•</span>
+                <span>Rest ${ex.rest}s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Direct YouTube Form Tutorial Link -->
+            <a href="${formLink}" target="_blank" rel="noopener noreferrer" title="View beginner form tutorial"
+              class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/40 text-blue-300 text-xs font-bold transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Form
+            </a>
+
+            <!-- One-Tap Refresh Button (same muscle group, avoids duplicates) -->
+            <button type="button" onclick="refreshExercise(${idx})" title="Swap exercise (${escapeHtml(ex.group)})"
+              class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#7c3aed]/20 border border-slate-700 hover:border-[#7c3aed]/50 text-slate-300 hover:text-violet-300 transition-all">
+              <svg id="refresh-icon-${idx}" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+
+            <!-- Edit Exercise Button -->
+            <button type="button" onclick="openEditExerciseModal(${idx})" title="Edit or reorder exercise"
+              class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#6366f1]/20 border border-slate-700 hover:border-[#6366f1]/50 text-slate-300 hover:text-indigo-300 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      const nextDay = dayObj.day < 32 ? dayObj.day + 1 : 1;
+      document.getElementById('complete-day-btn-text').textContent = state.completedDays.includes(dayObj.day)
+        ? `Day ${dayObj.day} Completed • Advance to Day ${nextDay}`
+        : `Complete Day ${dayObj.day} & Advance`;
+    }
+
+    function toggleExerciseCheck(idx) {
+      const dayNum = state.selectedDay;
+      if (!Array.isArray(state.checkedExercises[dayNum])) {
+        state.checkedExercises[dayNum] = [];
+      }
+      state.checkedExercises[dayNum][idx] = !state.checkedExercises[dayNum][idx];
+      saveState();
+      renderWorkout();
+    }
+
+    function refreshExercise(idx) {
+      const dayObj = getActiveDayObj();
+      const current = dayObj.exercises[idx];
+      const group = current.group && MUSCLE_GROUP_POOLS[current.group] ? current.group : 'Core';
+      const pool = MUSCLE_GROUP_POOLS[group];
+
+      const existingNames = new Set(dayObj.exercises.map(e => e.name.toLowerCase()));
+      const currentPos = pool.findIndex(p => p.name.toLowerCase() === current.name.toLowerCase());
+
+      let replacement = null;
+      for (let step = 1; step <= pool.length; step++) {
+        const candidate = pool[(currentPos + step + pool.length) % pool.length];
+        if (!existingNames.has(candidate.name.toLowerCase())) {
+          replacement = { ...candidate };
+          break;
+        }
+      }
+      if (!replacement) replacement = { ...pool[(currentPos + 1) % pool.length] };
+
+      dayObj.exercises[idx] = replacement;
+      saveState();
+      renderWorkout();
+
+      const card = document.getElementById(`ex-card-${idx}`);
+      const icon = document.getElementById(`refresh-icon-${idx}`);
+      if (card) card.classList.add('card-flash');
+      if (icon) icon.classList.add('spin-once');
+      showToast(`Swapped to ${replacement.name}`);
+    }
+
+    function completeCurrentDay() {
+      const dayNum = state.selectedDay;
+      if (!state.completedDays.includes(dayNum)) {
+        state.completedDays.push(dayNum);
+      }
+      const todayISO = getTodayISO();
+      if (!state.completedDates.includes(todayISO)) {
+        state.completedDates.push(todayISO);
+      }
+      const nextDay = dayNum < 32 ? dayNum + 1 : 1;
+      state.selectedDay = nextDay;
+      saveState();
+      renderWorkout();
+      showToast(`Day ${dayNum} complete! Loaded Day ${nextDay}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. RESET & SHUFFLE (TWO-STEP DOUBLE CONFIRMATION MODAL)
+    // =========================================================================
+    function openResetStep1() {
+      document.getElementById('reset-modal-2').classList.add('hidden');
+      document.getElementById('reset-modal-1').classList.remove('hidden');
+    }
+
+    function openResetStep2() {
+      document.getElementById('reset-modal-1').classList.add('hidden');
+      document.getElementById('reset-modal-2').classList.remove('hidden');
+    }
+
+    function closeResetModals() {
+      document.getElementById('reset-modal-1').classList.add('hidden');
+      document.getElementById('reset-modal-2').classList.add('hidden');
+    }
+
+    function confirmResetAndShuffle() {
+      state.completedDays = [];
+      state.completedDates = [];
+      state.checkedExercises = {};
+      state.selectedDay = 1;
+      state.program = generateProgram(true);
+      saveState();
+      closeResetModals();
+      renderWorkout();
+      if (state.activeTab === 'calendar') renderCalendar();
+      showToast('Progress reset & all 32 days shuffled!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. ADD / EDIT / REORDER EXERCISE MODAL (NO trash/delete button)
+    // =========================================================================
+    function openAddExerciseModal() {
+      editingIndex = null;
+      document.getElementById('modal-title').textContent = 'Add Exercise';
+      document.getElementById('modal-name').value = '';
+      document.getElementById('modal-group').value = 'Core';
+      document.getElementById('modal-sets').value = '3';
+      document.getElementById('modal-reps').value = '10-12';
+      document.getElementById('modal-rest').value = '60';
+      document.getElementById('modal-reorder-row').classList.add('hidden');
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
+
+    function openEditExerciseModal(idx) {
+      editingIndex = idx;
+      const ex = getActiveDayObj().exercises[idx];
+      document.getElementById('modal-title').textContent = 'Edit Exercise';
+      document.getElementById('modal-name').value = ex.name;
+      document.getElementById('modal-group').value = ex.group && MUSCLE_GROUP_POOLS[ex.group] ? ex.group : 'Core';
+      document.getElementById('modal-sets').value = ex.sets;
+      document.getElementById('modal-reps').value = ex.reps;
+      document.getElementById('modal-rest').value = ex.rest;
+      document.getElementById('modal-reorder-row').classList.remove('hidden');
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exercise-modal').classList.add('hidden');
+    }
+
+    function moveEditingExercise(delta) {
+      if (editingIndex === null) return;
+      const list = getActiveDayObj().exercises;
+      const target = editingIndex + delta;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[editingIndex];
+      list[editingIndex] = list[target];
+      list[target] = temp;
+      editingIndex = target;
+      saveState();
+      renderWorkout();
+      showToast('Reordered exercise');
+    }
+
+    function saveExerciseModal() {
+      const name = document.getElementById('modal-name').value.trim();
+      const group = document.getElementById('modal-group').value;
+      const sets = Math.max(1, parseInt(document.getElementById('modal-sets').value, 10) || 3);
+      const reps = document.getElementById('modal-reps').value.trim() || '10';
+      const rest = Math.max(30, parseInt(document.getElementById('modal-rest').value, 10) || 60);
+
+      if (!name) {
+        showToast('Please enter an exercise name');
+        return;
+      }
+
+      const dayObj = getActiveDayObj();
+      const entry = { name, group, sets, reps, rest, formUrl: makeFormUrl(name) };
+
+      if (editingIndex === null) {
+        dayObj.exercises.push(entry);
+        showToast(`Added ${name}`);
+      } else {
+        dayObj.exercises[editingIndex] = entry;
+        showToast(`Saved ${name}`);
+      }
+
+      saveState();
+      closeExerciseModal();
+      renderWorkout();
+    }
+
+    // =========================================================================
+    // 8. MONTHLY CALENDAR (True Sun-Sat Grid, Completion-Only)
+    // =========================================================================
+    function jumpToCurrentMonth() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthNames = [
+        'January','February','March','April','May','June',
+        'July','August','September','October','November','December'
+      ];
+      document.getElementById('cal-month-title').textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'aspect-square rounded-xl bg-[#0f172a]/30';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isToday = iso === todayISO;
+        const isCompleted = state.completedDates.includes(iso);
+
+        const cell = document.createElement('div');
+        cell.className = `aspect-square rounded-xl flex flex-col items-center justify-center relative text-sm font-bold transition-all ${
+          isCompleted
+            ? 'bg-gradient-to-br from-[#7c3aed]/40 to-[#3b82f6]/40 border border-[#6366f1] text-white'
+            : 'bg-[#0f172a] border border-slate-800 text-slate-400'
+        } ${isToday ? 'ring-2 ring-[#3b82f6] text-white' : ''}`;
+
+        cell.innerHTML = `
+          <span>${d}</span>
+          ${isCompleted ? '<svg class="w-3.5 h-3.5 text-blue-300 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+        `;
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('cal-days-done').textContent = `${state.completedDays.length} / 32`;
+      document.getElementById('cal-dates-done').textContent = `${state.completedDates.length}`;
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab(state.activeTab || 'workout');
+      renderWorkout();
+    });
+  </script>
+</body>
+</html>
