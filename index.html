@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hybrid Grind: Beginner 32-Day Gym Workout Plan &amp; Monthly Calendar</title>
+  <title>Hybrid Grind: Beginner 32-Day Full Body Workout Plan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +74,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white truncate">Hybrid Grind</h1>
-            <p class="text-[11px] font-medium text-slate-400 mt-0.5 truncate">Beginner 32-Day • 8 Cycles × 4 Days</p>
+            <p class="text-[11px] font-medium text-slate-400 mt-0.5 truncate">Full Body • Glutes &amp; Biceps Emphasis</p>
           </div>
         </div>
 
@@ -161,7 +161,7 @@
       <!-- Day Title & Focus Banner -->
       <div class="flex items-start justify-between gap-3 px-0.5">
         <div>
-          <h2 id="active-day-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Day 1: Upper Push</h2>
+          <h2 id="active-day-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Day 1: Full Body A — Glutes &amp; Biceps</h2>
           <p id="active-day-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Cycle 1 • Beginner-friendly • 6 basic exercises</p>
         </div>
         <div class="text-right shrink-0">
@@ -279,14 +279,14 @@
           <label class="block text-xs font-semibold text-slate-300 mb-1">Muscle Group (for Refresh cycling)</label>
           <select id="modal-group"
             class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]">
+            <option value="Glutes">Glutes</option>
+            <option value="Biceps">Biceps</option>
             <option value="Chest">Chest</option>
             <option value="Shoulders">Shoulders</option>
             <option value="Back">Back</option>
             <option value="Quads">Quads</option>
             <option value="Posterior Chain">Posterior Chain</option>
-            <option value="Biceps">Biceps</option>
             <option value="Triceps">Triceps</option>
-            <option value="Arms">Arms</option>
             <option value="Core">Core</option>
           </select>
         </div>
@@ -381,7 +381,7 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Step 2 of 2 • Final Confirmation</span>
           <h3 class="text-lg font-extrabold text-white mt-0.5">Are you completely sure?</h3>
           <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
-            This action cannot be undone. Your active day will reset to Cycle 1, Day 1 with a newly shuffled 32-day plan (2 lower body days per cycle).
+            This action cannot be undone. Your active day will reset to Cycle 1, Day 1 with a newly shuffled 32-day Full Body plan (Glutes &amp; Biceps emphasis).
           </p>
         </div>
       </div>
@@ -402,7 +402,7 @@
     // =========================================================================
     // 1. STORAGE KEY
     // =========================================================================
-    const STORAGE_KEY = 'hybrid_grind_v16_no_sticky';
+    const STORAGE_KEY = 'hybrid_grind_v17_fullbody_glutes_biceps';
 
     // =========================================================================
     // 2. BEGINNER-FRIENDLY MUSCLE GROUP POOLS (9 Muscle Groups)
@@ -412,8 +412,29 @@
     }
 
     const MUSCLE_GROUP_POOLS = {
+      Glutes: [
+        { name: 'Barbell or DB Hip Thrust', sets: 3, reps: '10-12', rest: 75, group: 'Glutes' },
+        { name: 'Glute Bridges', sets: 3, reps: '12-15', rest: 60, group: 'Glutes' },
+        { name: 'Cable Glute Kickbacks', sets: 3, reps: '12/leg', rest: 60, group: 'Glutes' },
+        { name: 'Step-Ups (Low Box)', sets: 3, reps: '10/leg', rest: 60, group: 'Glutes' },
+        { name: 'Dumbbell Sumo Squat', sets: 3, reps: '10-12', rest: 75, group: 'Glutes' },
+        { name: 'Banded Lateral Band Walks', sets: 3, reps: '12/side', rest: 45, group: 'Glutes' },
+        { name: 'Seated Hip Abduction Machine', sets: 3, reps: '12-15', rest: 60, group: 'Glutes' },
+        { name: 'Frog Pumps', sets: 3, reps: '15', rest: 45, group: 'Glutes' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Biceps: [
+        { name: 'Dumbbell Bicep Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Dumbbell Hammer Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Cable Bicep Curls', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
+        { name: 'EZ-Bar Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Preacher Curl Machine', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
+        { name: 'Alternating Seated DB Curls', sets: 3, reps: '10/arm', rest: 60, group: 'Biceps' },
+        { name: 'Incline Dumbbell Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
       Chest: [
-        { name: 'Dumbbell Bench Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
+        { name: 'Flat Dumbbell Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
         { name: 'Machine Chest Press', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
         { name: 'Incline Push-Ups', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
         { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
@@ -421,7 +442,7 @@
         { name: 'Dumbbell Floor Press', sets: 3, reps: '10-12', rest: 60, group: 'Chest' },
         { name: 'Cable Chest Press', sets: 3, reps: '12', rest: 60, group: 'Chest' },
         { name: 'Knee Push-Ups', sets: 3, reps: '12-15', rest: 45, group: 'Chest' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       Shoulders: [
         { name: 'Seated Dumbbell Shoulder Press', sets: 3, reps: '10-12', rest: 75, group: 'Shoulders' },
@@ -431,7 +452,7 @@
         { name: 'Dumbbell Front Raises', sets: 3, reps: '12', rest: 45, group: 'Shoulders' },
         { name: 'Band Pull-Aparts', sets: 3, reps: '15', rest: 45, group: 'Shoulders' },
         { name: 'Seated Arnold Press', sets: 3, reps: '10-12', rest: 75, group: 'Shoulders' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       Back: [
         { name: 'Lat Pulldown', sets: 3, reps: '10-12', rest: 75, group: 'Back' },
@@ -442,36 +463,26 @@
         { name: 'Straight-Arm Cable Pulldown', sets: 3, reps: '12-15', rest: 60, group: 'Back' },
         { name: 'Neutral-Grip Lat Pulldown', sets: 3, reps: '10-12', rest: 75, group: 'Back' },
         { name: 'TRX Inverted Rows', sets: 3, reps: '10-12', rest: 60, group: 'Back' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       Quads: [
         { name: 'Goblet Squats', sets: 3, reps: '10-12', rest: 90, group: 'Quads' },
         { name: 'Leg Press', sets: 3, reps: '10-12', rest: 90, group: 'Quads' },
-        { name: 'Bodyweight Box Squats', sets: 3, reps: '12', rest: 60, group: 'Quads' },
-        { name: 'Reverse Dumbbell Lunges', sets: 3, reps: '10/leg', rest: 75, group: 'Quads' },
+        { name: 'Dumbbell Lunges', sets: 3, reps: '10/leg', rest: 75, group: 'Quads' },
         { name: 'Leg Extensions', sets: 3, reps: '12-15', rest: 60, group: 'Quads' },
-        { name: 'Step-Ups (Low Box)', sets: 3, reps: '10/leg', rest: 60, group: 'Quads' },
+        { name: 'Bulgarian Split Squats (Bodyweight/DB)', sets: 3, reps: '8-10/leg', rest: 75, group: 'Quads' },
+        { name: 'Bodyweight Box Squats', sets: 3, reps: '12', rest: 60, group: 'Quads' },
         { name: 'Supported Split Squats', sets: 3, reps: '10/leg', rest: 75, group: 'Quads' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       'Posterior Chain': [
         { name: 'Dumbbell Romanian Deadlifts', sets: 3, reps: '10-12', rest: 75, group: 'Posterior Chain' },
         { name: 'Seated Leg Curls', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' },
-        { name: 'Glute Bridges', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' },
         { name: 'Lying Hamstring Curls', sets: 3, reps: '12', rest: 60, group: 'Posterior Chain' },
         { name: 'Dumbbell Hip Thrusts', sets: 3, reps: '10-12', rest: 75, group: 'Posterior Chain' },
         { name: '45° Back Extensions', sets: 3, reps: '12', rest: 60, group: 'Posterior Chain' },
         { name: 'Cable Pull-Throughs', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
-
-      Biceps: [
-        { name: 'Dumbbell Bicep Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
-        { name: 'Dumbbell Hammer Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
-        { name: 'Cable Bicep Curls', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
-        { name: 'EZ-Bar Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
-        { name: 'Preacher Curl Machine', sets: 3, reps: '12', rest: 45, group: 'Biceps' },
-        { name: 'Alternating Seated DB Curls', sets: 3, reps: '10/arm', rest: 60, group: 'Biceps' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       Triceps: [
         { name: 'Cable Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Triceps' },
@@ -480,27 +491,17 @@
         { name: 'Bench Dips (Knees Bent)', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' },
         { name: 'Dumbbell Tricep Kickbacks', sets: 3, reps: '12', rest: 45, group: 'Triceps' },
         { name: 'Machine Tricep Dips', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
-
-      Arms: [
-        { name: 'Dumbbell Hammer Curls', sets: 3, reps: '10-12', rest: 60, group: 'Arms' },
-        { name: 'Cable Tricep Pushdowns', sets: 3, reps: '12', rest: 45, group: 'Arms' },
-        { name: 'Dumbbell Bicep Curls', sets: 3, reps: '10-12', rest: 60, group: 'Arms' },
-        { name: 'Rope Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Arms' },
-        { name: 'Cable Bicep Curls', sets: 3, reps: '12', rest: 45, group: 'Arms' },
-        { name: 'Overhead DB Tricep Extension', sets: 3, reps: '10-12', rest: 60, group: 'Arms' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) })),
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
 
       Core: [
         { name: 'Plank', sets: 3, reps: '30-45s', rest: 45, group: 'Core' },
         { name: 'Dead Bugs', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
         { name: 'Bird Dogs', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
-        { name: 'Glute Bridge March', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
+        { name: 'Basic Crunches', sets: 3, reps: '12-15', rest: 45, group: 'Core' },
         { name: 'Seated Knee Tucks', sets: 3, reps: '12', rest: 45, group: 'Core' },
         { name: 'Standing Cable Pallof Press', sets: 3, reps: '10/side', rest: 45, group: 'Core' },
-        { name: 'Farmer Carry (Dumbbells)', sets: 3, reps: '30s', rest: 60, group: 'Core' },
         { name: 'Side Plank (Knees or Full)', sets: 3, reps: '25s/side', rest: 45, group: 'Core' }
-      ].map(e => ({ ...e, formUrl: makeFormUrl(e.name) }))
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) }))
     };
 
     function pickFromPool(group, usedNames, randomMode = false, offset = 0) {
@@ -517,92 +518,54 @@
     }
 
     // =========================================================================
-    // 3. 32-DAY BEGINNER PROGRAM (8 Cycles × 4 Days, 2 LOWER BODY DAYS/CYCLE)
+    // 3. 32-DAY FULL BODY PROGRAM (8 Cycles × 4 Days, Glutes & Biceps Emphasis)
     // =========================================================================
     function generateProgram(randomShuffle = false) {
       const days = [];
       let dayNum = 1;
 
+      const templates = [
+        {
+          slot: 1,
+          title: 'Full Body A — Glutes & Biceps',
+          shortLabel: 'Full A',
+          groups: ['Glutes', 'Biceps', 'Chest', 'Back', 'Quads', 'Core']
+        },
+        {
+          slot: 2,
+          title: 'Full Body B — Glutes & Biceps',
+          shortLabel: 'Full B',
+          groups: ['Glutes', 'Biceps', 'Shoulders', 'Back', 'Quads', 'Posterior Chain']
+        },
+        {
+          slot: 3,
+          title: 'Full Body C — Glutes & Biceps',
+          shortLabel: 'Full C',
+          groups: ['Glutes', 'Biceps', 'Chest', 'Back', 'Quads', 'Core']
+        },
+        {
+          slot: 4,
+          title: 'Full Body D — Glutes & Biceps',
+          shortLabel: 'Full D',
+          groups: ['Glutes', 'Biceps', 'Shoulders', 'Back', 'Quads', 'Posterior Chain']
+        }
+      ];
+
       for (let cycle = 0; cycle < 8; cycle++) {
-        // Day 1: Upper Push
-        {
+        templates.forEach((tpl, tIdx) => {
           const used = new Set();
+          const exercises = tpl.groups.map((grp, gIdx) =>
+            pickFromPool(grp, used, randomShuffle, cycle + tIdx * 2 + gIdx)
+          );
           days.push({
             day: dayNum++,
             cycle: cycle + 1,
-            slot: 1,
-            title: 'Upper Push',
-            shortLabel: 'Push',
-            exercises: [
-              pickFromPool('Chest', used, randomShuffle, cycle),
-              pickFromPool('Shoulders', used, randomShuffle, cycle),
-              pickFromPool('Chest', used, randomShuffle, cycle + 2),
-              pickFromPool('Shoulders', used, randomShuffle, cycle + 3),
-              pickFromPool('Triceps', used, randomShuffle, cycle),
-              pickFromPool('Core', used, randomShuffle, cycle)
-            ]
+            slot: tpl.slot,
+            title: tpl.title,
+            shortLabel: tpl.shortLabel,
+            exercises
           });
-        }
-
-        // Day 2: Lower (Quads & Glutes)
-        {
-          const used = new Set();
-          days.push({
-            day: dayNum++,
-            cycle: cycle + 1,
-            slot: 2,
-            title: 'Lower (Quads & Glutes)',
-            shortLabel: 'Lower 1',
-            exercises: [
-              pickFromPool('Quads', used, randomShuffle, cycle),
-              pickFromPool('Quads', used, randomShuffle, cycle + 2),
-              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 1),
-              pickFromPool('Quads', used, randomShuffle, cycle + 4),
-              pickFromPool('Arms', used, randomShuffle, cycle),
-              pickFromPool('Core', used, randomShuffle, cycle + 1)
-            ]
-          });
-        }
-
-        // Day 3: Upper Pull
-        {
-          const used = new Set();
-          days.push({
-            day: dayNum++,
-            cycle: cycle + 1,
-            slot: 3,
-            title: 'Upper Pull',
-            shortLabel: 'Pull',
-            exercises: [
-              pickFromPool('Back', used, randomShuffle, cycle),
-              pickFromPool('Back', used, randomShuffle, cycle + 2),
-              pickFromPool('Shoulders', used, randomShuffle, cycle + 3),
-              pickFromPool('Biceps', used, randomShuffle, cycle),
-              pickFromPool('Biceps', used, randomShuffle, cycle + 2),
-              pickFromPool('Core', used, randomShuffle, cycle + 2)
-            ]
-          });
-        }
-
-        // Day 4: Lower (Posterior Chain)
-        {
-          const used = new Set();
-          days.push({
-            day: dayNum++,
-            cycle: cycle + 1,
-            slot: 4,
-            title: 'Lower (Posterior Chain)',
-            shortLabel: 'Lower 2',
-            exercises: [
-              pickFromPool('Posterior Chain', used, randomShuffle, cycle),
-              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 2),
-              pickFromPool('Quads', used, randomShuffle, cycle + 1),
-              pickFromPool('Posterior Chain', used, randomShuffle, cycle + 4),
-              pickFromPool('Arms', used, randomShuffle, cycle + 2),
-              pickFromPool('Core', used, randomShuffle, cycle + 3)
-            ]
-          });
-        }
+        });
       }
 
       return days;
@@ -801,12 +764,22 @@
       dayObj.exercises.forEach((ex, idx) => {
         const isChecked = !!checkedArr[idx];
         const formLink = ex.formUrl || makeFormUrl(ex.name);
+        const mg = ex.muscleGroup || ex.group || 'Core';
+        const isEmphasis = mg === 'Glutes' || mg === 'Biceps';
+        const badgeClasses = mg === 'Glutes'
+          ? 'px-2 py-0.5 rounded-md bg-[#7c3aed]/25 border border-[#7c3aed]/60 text-violet-200 text-[10px] font-extrabold uppercase tracking-wider'
+          : mg === 'Biceps'
+            ? 'px-2 py-0.5 rounded-md bg-[#3b82f6]/25 border border-[#3b82f6]/60 text-blue-200 text-[10px] font-extrabold uppercase tracking-wider'
+            : 'px-2 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider';
+
         const card = document.createElement('div');
         card.id = `ex-card-${idx}`;
         card.className = `rounded-2xl border p-3.5 transition-all flex items-center justify-between gap-2.5 ${
           isChecked
             ? 'bg-[#7c3aed]/15 border-[#7c3aed]/50'
-            : 'bg-[#1e293b] border-slate-700/80'
+            : isEmphasis
+              ? 'bg-[#1e293b] border-[#6366f1]/45'
+              : 'bg-[#1e293b] border-slate-700/80'
         }`;
 
         card.innerHTML = `
@@ -825,8 +798,8 @@
                 <span class="text-sm sm:text-base font-bold ${isChecked ? 'text-slate-400 line-through' : 'text-white'} leading-snug">
                   ${escapeHtml(ex.name)}
                 </span>
-                <span class="px-2 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-blue-300 text-[10px] font-bold uppercase tracking-wider">
-                  ${escapeHtml(ex.group || 'Core')}
+                <span class="${badgeClasses}">
+                  ${escapeHtml(mg)}
                 </span>
               </div>
               <div class="flex items-center gap-2.5 mt-1.5 text-xs font-semibold text-slate-300">
@@ -849,7 +822,7 @@
             </a>
 
             <!-- One-Tap Refresh Button (same muscle group, avoids duplicates) -->
-            <button type="button" onclick="refreshExercise(${idx})" title="Swap exercise (${escapeHtml(ex.group)})"
+            <button type="button" onclick="refreshExercise(${idx})" title="Swap exercise (${escapeHtml(mg)})"
               class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#7c3aed]/20 border border-slate-700 hover:border-[#7c3aed]/50 text-slate-300 hover:text-violet-300 transition-all">
               <svg id="refresh-icon-${idx}" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
@@ -1022,7 +995,7 @@
       }
 
       const dayObj = getActiveDayObj();
-      const entry = { name, group, sets, reps, rest, formUrl: makeFormUrl(name) };
+      const entry = { name, group, muscleGroup: group, sets, reps, rest, formUrl: makeFormUrl(name) };
 
       if (editingIndex === null) {
         dayObj.exercises.push(entry);
